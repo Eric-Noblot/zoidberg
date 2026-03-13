@@ -1,0 +1,5 @@
+pandas
+matplotlib
+pillow
+torch
+torchvision
