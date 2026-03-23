@@ -17,3 +17,8 @@ IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg")
 # paramètres cleaning
 MIN_SIDE = 224
 MIN_STD = 20.0
+
+# HuggingFace dataset
+HF_DATASET_NAME = "keremberke/chest-xray-classification"
+HF_SUBSET = "full"
+HF_IMG_DIR = PROJECT_ROOT / "data" / "_hf_images"

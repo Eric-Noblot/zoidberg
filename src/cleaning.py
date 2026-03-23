@@ -120,3 +120,23 @@ def validate_dataframe(df,
         })
 
     return pd.DataFrame(reports)
+
+
+# =========================
+# PIXEL-BASED DEDUPLICATION
+# =========================
+
+def pixel_hash(path, size=(64, 64)):
+    """Hash basé sur le contenu pixel (grayscale 64x64), indépendant de l'encodage."""
+    img = Image.open(path).convert("L").resize(size, Image.LANCZOS)
+    return hashlib.md5(img.tobytes()).hexdigest()
+
+
+def add_pixel_hash_column(df):
+    df = df.copy()
+    df["pixel_hash"] = df["path"].apply(pixel_hash)
+    return df
+
+
+def remove_duplicates_pixel(df):
+    return df.drop_duplicates(subset="pixel_hash", keep="first").copy()
